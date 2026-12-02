@@ -1,0 +1,230 @@
+/* Shared "Request a Call Back" lead card — used by the popup and on-page forms. */
+
+.lead-card {
+    background: #fff;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .18);
+    position: relative;
+    overflow: hidden;
+    font-family: "Open Sans", Arial, sans-serif;
+    text-align: left;
+}
+
+.lead-card-head {
+    background: linear-gradient(135deg, #9d539d, #d9159e);
+    color: #fff;
+    padding: 22px 24px 18px;
+}
+
+.lead-card-head h3 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+.lead-card-head p {
+    margin: 0;
+    color: #fff;
+    font-size: .92rem;
+    opacity: .95;
+    line-height: 1.45;
+}
+
+.lead-card-body {
+    padding: 20px 24px 22px;
+}
+
+.lead-card-body input,
+.lead-card-body select,
+.lead-card-body textarea {
+    display: block;
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 11px 12px;
+    margin: 0 0 12px;
+    font-size: .95rem;
+    font-family: inherit;
+    color: #333;
+    background: #fff;
+    box-shadow: none;
+}
+
+.lead-card-body input::placeholder,
+.lead-card-body textarea::placeholder {
+    color: #777;
+}
+
+.lead-card-body input:focus,
+.lead-card-body select:focus,
+.lead-card-body textarea:focus {
+    outline: none;
+    border-color: #9d539d;
+    box-shadow: 0 0 0 3px rgba(157, 83, 157, .15);
+}
+
+.lead-card-body textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.lead-card-submit {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px;
+    background: #9d539d;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.lead-card-submit:hover {
+    background: #86448a;
+}
+
+.lead-card-submit:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.lead-card-note {
+    font-size: .75rem;
+    color: #777;
+    margin: 10px 0 0;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.lead-card-note a {
+    color: #9d539d;
+}
+
+.lead-card-success {
+    display: none;
+    text-align: center;
+    padding: 34px 24px;
+}
+
+.lead-card-success h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    color: #9d539d;
+    margin: 0 0 8px;
+}
+
+.lead-card-success p {
+    color: #555;
+    margin: 0;
+}
+
+.lead-card.is-submitted .lead-card-form {
+    display: none;
+}
+
+.lead-card.is-submitted .lead-card-success {
+    display: block;
+}
+
+/* Popup */
+.lead-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 14, 30, .55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100000;
+    padding: 16px;
+}
+
+.lead-popup-overlay.is-open {
+    display: flex;
+    animation: leadFade .25s ease;
+}
+
+.lead-popup-overlay .lead-card {
+    max-width: 420px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    animation: leadUp .3s ease;
+}
+
+.lead-popup-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 8px;
+    z-index: 1;
+}
+
+.lead-card-success~.lead-popup-close,
+.lead-card.is-submitted .lead-popup-close {
+    color: #9d539d;
+}
+
+.lead-popup-fab {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    z-index: 99990;
+    background: #9d539d;
+    color: #fff;
+    border: 0;
+    border-radius: 30px;
+    padding: 12px 18px;
+    font-weight: 600;
+    font-size: .92rem;
+    box-shadow: 0 6px 18px rgba(157, 83, 157, .4);
+    cursor: pointer;
+    font-family: "Open Sans", Arial, sans-serif;
+}
+
+.lead-popup-fab:hover {
+    background: #86448a;
+}
+
+@media (max-width: 576px) {
+    .lead-popup-fab {
+        left: 12px;
+        bottom: 12px;
+        padding: 10px 14px;
+        font-size: .85rem;
+    }
+}
+
+/* Floating CTAs step aside while an on-page lead form is on screen. */
+.lead-popup-fab,
+.book-float,
+.floating-cta {
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+.lead-float-hidden {
+    opacity: 0 !important;
+    transform: translateY(16px) !important;
+    pointer-events: none !important;
+}
+
+@keyframes leadFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes leadUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}

@@ -1,3 +1,9 @@
 node_modules/
 .claude/
 CLAUDE.md
+
+# Local secrets (set the same values in Netlify > Environment variables)
+.env
+.env.*
+!.env.example
+.netlify/

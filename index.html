@@ -498,6 +498,7 @@
       background: #9d539d !important;
     }
   </style>
+  <link href="css/lead-form.css" rel="stylesheet">
 </head>
 
 <body>
@@ -977,58 +978,33 @@
         </div>
 
         <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.4s">
-          <div class="appointment-form rounded p-5 bg-dark text-white shadow-lg">
-            <p class="fs-4 text-uppercase" style="color: #9d539d;">Get In Touch</p>
-            <h1 class="display-5 mb-4 section-heading">Get Appointment</h1>
-            <form id="contactForm" class="make-lead-form">
-              <div class="row gy-3 gx-4">
-                <div class="col-xl-6">
-                  <input type="text" id="name" name="name" class="form-control py-3 bg-transparent text-white"
-                    style="border-color: #9d539d;" placeholder="Your Name" required>
-                </div>
-                <div class="col-xl-6">
-                  <input type="tel" id="phone" name="contact_number" class="form-control py-3 bg-transparent text-white"
-                    style="border-color: #9d539d;" placeholder="Contact Number" required>
-                </div>
-                <div class="col-xl-6">
-                  <input type="email" id="email" name="email" class="form-control py-3 bg-transparent text-white"
-                    style="border-color: #9d539d;" placeholder="Email" required>
-                </div>
-                <div class="col-xl-6">
-                  <input type="text" id="pincode" name="pincode" class="form-control py-3 bg-transparent text-white"
-                    style="border-color: #9d539d;" placeholder="Pincode" required>
-                </div>
-                <div class="col-xl-6">
-                  <select id="best_time" name="best_time_to_call" class="form-select py-3 bg-transparent text-white"
-                    style="border-color: #9d539d;" required>
-                    <option value="" selected disabled>Best Time to Call</option>
-                    <option value="Morning" style="color: black;">Morning</option>
-                    <option value="Afternoon" style="color: black;">Afternoon</option>
-                    <option value="Evening" style="color: black;">Evening</option>
-                  </select>
-                </div>
-                <div class="col-xl-6">
-                  <input type="date" id="visit_date" name="visit_date"
-                    class="form-control py-3 bg-transparent text-white" style="border-color: #9d539d;" required>
-                </div>
-                <div class="col-12">
-                  <input type="text" id="issue" name="issue" class="form-control py-3 bg-transparent text-white"
-                    style="border-color: #9d539d;" placeholder="Issue Calling For" required>
-                </div>
-                <div class="col-12">
-                  <textarea id="address" name="address" class="form-control bg-transparent text-white"
-                    style="border-color: #9d539d;" rows="3" placeholder="Reason" required></textarea>
-                </div>
-                <div class="col-12">
-                  <button type="submit" class="btn w-100 py-3 px-5"
-                    style="background-color: #9d539d; color: white; border: 2px solid #9d539d; transition: all 0.3s ease;"
-                    onmouseover="this.style.backgroundColor='white'; this.style.color='black';"
-                    onmouseout="this.style.backgroundColor='#9d539d'; this.style.color='white';">
-                    SUBMIT NOW
-                  </button>
-                </div>
+          <div class="lead-card" id="contactForm">
+            <div class="lead-card-form">
+              <div class="lead-card-head">
+                <h3>Request a Call Back</h3>
+                <p>Share your details and our team will call you to answer your questions and help you book a consultation.</p>
               </div>
-            </form>
+              <div class="lead-card-body">
+                <form class="make-lead-form" data-no-alert>
+                  <input type="text" name="name" placeholder="Full Name *" required autocomplete="name" aria-label="Full Name">
+                  <input type="tel" name="contact_number" placeholder="Mobile Number *" required autocomplete="tel"
+                    pattern="[0-9+\s-]{10,15}" title="Please enter a valid mobile number" aria-label="Mobile Number">
+                  <select name="best_time_to_call" aria-label="Best Time to Call">
+                    <option value="" selected>Best Time to Call</option>
+                    <option value="Morning">Morning</option>
+                    <option value="Afternoon">Afternoon</option>
+                    <option value="Evening">Evening</option>
+                  </select>
+                  <textarea name="issue" placeholder="How can we help you? (optional)" aria-label="How can we help you?"></textarea>
+                  <button type="submit" class="lead-card-submit">Request Call Back</button>
+                  <p class="lead-card-note">By submitting, you agree to be contacted about your enquiry. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+                </form>
+              </div>
+            </div>
+            <div class="lead-card-success">
+              <h3>Thank you!</h3>
+              <p>We have received your details. Our team will call you shortly.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1655,8 +1631,9 @@
     gtag("config", "AW-17172169546");
   </script>
 
-  <script defer src="js/supabase.min.js"></script>
-  <script defer src="js/make_webhook.js"></script>
+  <script defer src="js/lead_form.js"></script>
+
+  <script defer src="js/lead_popup.js"></script>
 
   <!-- Template Javascript -->
   <script defer src="js/main.js"></script>

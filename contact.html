@@ -169,6 +169,7 @@
             border-left: 3px solid #fff;
         }
     </style>
+  <link href="css/lead-form.css" rel="stylesheet">
 </head>
 
 <body>
@@ -220,91 +221,45 @@
         <div class="container py-5">
             <div class="section-title mb-5 wow fadeInUp" data-wow-delay="0.1s">
                 <div class="sub-style mb-4">
-                    <h4 class="sub-title px-3 mb-0"
-                        style="color:#fff !important; visibility:visible !important; opacity:1 !important; display:block !important; z-index:9999 !important; mix-blend-mode:normal !important;">
+                    <h4 class="sub-title px-3 mb-0">
                         Contact Us
                     </h4>
                 </div>
-                <p class="mb-0 text-black-50">Have questions about fertility treatments? Select a center below to
+                <p class="mb-0 text-white">Have questions about fertility treatments? Select a center below to
                     view it on the map, or send us a message.</p>
             </div>
 
             <div class="row g-4">
 
                 <div class="col-lg-5 contact-form wow fadeInLeft" data-wow-delay="0.1s">
-                    <h2 class="display-5 text-white mb-2">Get in Touch</h2>
-                    <p class="mb-4 text-white">We are always here to support your fertility journey. Reach out to us
-                        to book an appointment.</p>
-                    <form id="inquiryForm" class="make-lead-form">
-                        <div class="row g-3">
-                            <div class="col-lg-12 col-xl-6">
-                                <div class="form-floating">
-                                    <input type="text" class="form-control bg-transparent border border-white"
-                                        name="name" id="name" placeholder="Your Name" required>
-                                    <label for="name">Your Name</label>
-                                </div>
-                            </div>
-                            <div class="col-lg-12 col-xl-6">
-                                <div class="form-floating">
-                                    <input type="tel" class="form-control bg-transparent border border-white"
-                                        name="contact_number" id="phone" placeholder="Phone" required>
-                                    <label for="phone">Your Phone</label>
-                                </div>
-                            </div>
-                            <div class="col-lg-12 col-xl-6">
-                                <div class="form-floating">
-                                    <input type="email" class="form-control bg-transparent border border-white"
-                                        name="email" id="email" placeholder="Your Email" required>
-                                    <label for="email">Your Email</label>
-                                </div>
-                            </div>
-                            <div class="col-lg-12 col-xl-6">
-                                <div class="form-floating">
-                                    <input type="text" class="form-control bg-transparent border border-white"
-                                        name="pincode" id="pincode" placeholder="Pincode" required>
-                                    <label for="pincode">Pincode</label>
-                                </div>
-                            </div>
-                            <div class="col-lg-12 col-xl-6">
-                                <div class="form-floating">
-                                    <select class="form-select bg-transparent border border-white"
-                                        name="best_time_to_call" id="best_time" required>
-                                        <option value="" selected disabled>Select Time</option>
-                                        <option value="Morning" style="color: black;">Morning</option>
-                                        <option value="Afternoon" style="color: black;">Afternoon</option>
-                                        <option value="Evening" style="color: black;">Evening</option>
-                                    </select>
-                                    <label for="best_time">Best Time to Call</label>
-                                </div>
-                            </div>
-                            <div class="col-lg-12 col-xl-6">
-                                <div class="form-floating">
-                                    <input type="date" class="form-control bg-transparent border border-white"
-                                        name="visit_date" id="visit_date" required>
-                                    <label for="visit_date">Date of Visit</label>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-floating">
-                                    <input type="text" class="form-control bg-transparent border border-white"
-                                        name="issue" id="issue" placeholder="Issue calling for" required>
-                                    <label for="issue">Issue Calling For</label>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-floating">
-                                    <textarea class="form-control bg-transparent border border-white"
-                                        placeholder="Reason" name="address" id="address" style="height: 100px"
-                                        required></textarea>
-                                    <label for="address">Reason</label>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <button class="btn btn-light w-100 py-3" type="submit"
-                                    style="color: violet; font-weight: bold;">Send Message</button>
-                            </div>
+                    <div class="lead-card">
+                      <div class="lead-card-form">
+                        <div class="lead-card-head">
+                          <h3>Request a Call Back</h3>
+                          <p>Share your details and our team will call you to answer your questions and help you book a consultation.</p>
                         </div>
-                    </form>
+                        <div class="lead-card-body">
+                          <form class="make-lead-form" data-no-alert>
+                            <input type="text" name="name" placeholder="Full Name *" required autocomplete="name" aria-label="Full Name">
+                            <input type="tel" name="contact_number" placeholder="Mobile Number *" required autocomplete="tel"
+                              pattern="[0-9+\s-]{10,15}" title="Please enter a valid mobile number" aria-label="Mobile Number">
+                            <select name="best_time_to_call" aria-label="Best Time to Call">
+                              <option value="" selected>Best Time to Call</option>
+                              <option value="Morning">Morning</option>
+                              <option value="Afternoon">Afternoon</option>
+                              <option value="Evening">Evening</option>
+                            </select>
+                            <textarea name="issue" placeholder="How can we help you? (optional)" aria-label="How can we help you?"></textarea>
+                            <button type="submit" class="lead-card-submit">Request Call Back</button>
+                            <p class="lead-card-note">By submitting, you agree to be contacted about your enquiry. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+                          </form>
+                        </div>
+                      </div>
+                      <div class="lead-card-success">
+                        <h3>Thank you!</h3>
+                        <p>We have received your details. Our team will call you shortly.</p>
+                      </div>
+                    </div>
                 </div>
 
                 <div class="col-lg-3 wow fadeInUp" data-wow-delay="0.3s">
@@ -511,8 +466,10 @@
     <script defer src="lib/owlcarousel/owl.carousel.min.js"></script>
 
 
-    <script defer src="js/supabase.min.js"></script>
-    <script defer src="js/make_webhook.js"></script>
+    <script defer src="js/lead_form.js"></script>
+
+
+    <script defer src="js/lead_popup.js"></script>
 
     <script defer src="js/main.js"></script>
 

@@ -173,6 +173,7 @@
     gtag("config", "AW-17172169546");
   </script>
 
+  <link href="css/lead-form.css" rel="stylesheet">
 </head>
 
 <body>
@@ -290,72 +291,33 @@
           </div>
         </div>
         <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.4s">
-          <div class="p-5" style="
-                background: #fdf7fd;
-                border-radius: 15px;
-                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-              ">
-            <h3 class="mb-4 text-center">Request a Callback</h3>
-            <form id="callbackForm" class="make-lead-form">
-              <div class="row g-3">
-                <div class="col-md-12">
-                  <div class="form-floating">
-                    <input type="text" class="form-control" name="name" id="name" placeholder="Your Name" required />
-                    <label for="name">Full Name</label>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-floating">
-                    <input type="tel" class="form-control" name="contact_number" id="phone" placeholder="Phone Number"
-                      required />
-                    <label for="phone">Phone Number</label>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-floating">
-                    <input type="email" class="form-control" name="email" id="email" placeholder="Your Email"
-                      required />
-                    <label for="email">Email Address</label>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-floating">
-                    <input type="text" class="form-control" name="pincode" id="pincode" placeholder="Pincode"
-                      required />
-                    <label for="pincode">Pincode</label>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-floating">
-                    <select class="form-select" name="best_time_to_call" id="time" required>
-                      <option selected disabled value="">Select Time</option>
-                      <option value="Morning">Morning</option>
-                      <option value="Afternoon">Afternoon</option>
-                      <option value="Evening">Evening</option>
-                    </select>
-                    <label for="time">Best Time to Call</label>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-floating">
-                    <input type="date" class="form-control" name="visit_date" id="date" required />
-                    <label for="date">Willing Date of Visit</label>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div class="form-floating">
-                    <textarea class="form-control" placeholder="Issue calling for" name="issue" id="issue"
-                      style="height: 100px" required></textarea>
-                    <label for="issue">Issue Calling For</label>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <button class="btn btn-primary w-100 py-3" type="submit">
-                    Confirm Appointment
-                  </button>
-                </div>
+          <div class="lead-card">
+            <div class="lead-card-form">
+              <div class="lead-card-head">
+                <h3>Request a Call Back</h3>
+                <p>Share your details and our team will call you to answer your questions and help you book a consultation.</p>
               </div>
-            </form>
+              <div class="lead-card-body">
+                <form class="make-lead-form" data-no-alert>
+                  <input type="text" name="name" placeholder="Full Name *" required autocomplete="name" aria-label="Full Name">
+                  <input type="tel" name="contact_number" placeholder="Mobile Number *" required autocomplete="tel"
+                    pattern="[0-9+\s-]{10,15}" title="Please enter a valid mobile number" aria-label="Mobile Number">
+                  <select name="best_time_to_call" aria-label="Best Time to Call">
+                    <option value="" selected>Best Time to Call</option>
+                    <option value="Morning">Morning</option>
+                    <option value="Afternoon">Afternoon</option>
+                    <option value="Evening">Evening</option>
+                  </select>
+                  <textarea name="issue" placeholder="How can we help you? (optional)" aria-label="How can we help you?"></textarea>
+                  <button type="submit" class="lead-card-submit">Request Call Back</button>
+                  <p class="lead-card-note">By submitting, you agree to be contacted about your enquiry. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+                </form>
+              </div>
+            </div>
+            <div class="lead-card-success">
+              <h3>Thank you!</h3>
+              <p>We have received your details. Our team will call you shortly.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -658,8 +620,10 @@
   <script defer src="lib/owlcarousel/owl.carousel.min.js"></script>
 
 
-  <script defer src="js/supabase.min.js"></script>
-  <script defer src="js/make_webhook.js"></script>
+  <script defer src="js/lead_form.js"></script>
+
+
+  <script defer src="js/lead_popup.js"></script>
   <!-- Template Javascript -->
   <script defer src="js/main.js"></script>
 </body>
